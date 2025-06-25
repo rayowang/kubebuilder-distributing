@@ -22,7 +22,7 @@ metadata:
     operators.operatorframework.io/builder: operator-sdk-v1.40.0
     operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
   name: my-operator.v0.1.0
-  namespace: placeholder
+  namespace: default
 spec:
   apiservicedefinitions: {}
   customresourcedefinitions:
@@ -106,7 +106,7 @@ spec:
                 - --health-probe-bind-address=:8081
                 command:
                 - /manager
-                image: controller:latest
+                image: docker.io/raysail/kubebuilderdemo-manager:v1 
                 livenessProbe:
                   httpGet:
                     path: /healthz
